@@ -3,6 +3,7 @@ import time
 
 from .adapters import run_train_bpe
 from .common import FIXTURES_PATH, gpt2_bytes_to_unicode
+from cs336_basics.tokenize import bpe_tokenizer_train
 
 
 def test_train_bpe_speed():
