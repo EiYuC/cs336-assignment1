@@ -9,7 +9,7 @@ import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
 
-from assignments.assignment1.cs336_basics.tokenize_training import bpe_tokenizer_train
+from cs336_basics.tokenize_training import bpe_tokenizer_train
 
 def run_linear(
     d_in: int,

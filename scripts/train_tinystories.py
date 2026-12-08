@@ -3,7 +3,7 @@ import pickle
 from pathlib import Path
 from time import perf_counter
 
-from assignments.assignment1.cs336_basics.tokenize_training import bpe_tokenizer_train
+from cs336_basics.tokenize_training import bpe_tokenizer_train
 
 def main():
     # 读入arg

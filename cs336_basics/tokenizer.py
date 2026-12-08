@@ -3,7 +3,7 @@ import json
 from collections.abc import Iterable
 from pathlib import Path
 
-from .tokenize_training import eliminate_special_token, pre_tokenizer
+from .pretokenization import eliminate_special_token, pre_tokenizer
 
 def apply_bpe(
     word_bytes: bytes,

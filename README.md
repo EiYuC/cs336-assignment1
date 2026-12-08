@@ -32,6 +32,28 @@ Initially, all tests should fail with `NotImplementedError`s.
 To connect your implementation to the tests, complete the
 functions in [./tests/adapters.py](./tests/adapters.py).
 
+### Where to put new code
+
+- `cs336_basics/` contains the implementation that tests and scripts import. The tokenizer and its training code share the text-splitting functions in `pretokenization.py`.
+- `tests/` contains the course tests. Wire each new implementation into `tests/adapters.py` as you finish it.
+- `scripts/` contains commands for experiments, such as `uv run python -m scripts.train_tinystories --help`.
+- `notebooks/` contains exploratory notebooks and their small example inputs. Downloaded corpora and generated token IDs go in `data/`.
+
+For Section 3, add these files in `cs336_basics/` as you reach the corresponding exercise:
+
+| File | Contents |
+| --- | --- |
+| `layers.py` | Linear, Embedding, RMSNorm, SiLU, and SwiGLU |
+| `nn_utils.py` | Softmax |
+| `attention.py` | RoPE, scaled dot-product attention, and causal multi-head attention |
+| `model.py` | Transformer block and the full language model |
+
+Start by implementing Linear and connecting `run_linear` in `tests/adapters.py`. Run its test from the assignment root.
+
+```sh
+uv run pytest -q tests/test_model.py::test_linear
+```
+
 ### Download data
 
 Download the TinyStories data and a subsample of OpenWebText
