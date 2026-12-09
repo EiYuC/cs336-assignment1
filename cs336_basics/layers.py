@@ -24,7 +24,7 @@ class Linear(nn.Module):
     # nn.Module 定义了一个特殊方法 __call__。
     # 所以写 layer(x) 时，Python 负责调用 __call__，
     # PyTorch 的 __call__ 再负责调用你写的 forward(x)
-    def forward(self,x:torch.tensor)->torch.tensor:
+    def forward(self,x:torch.Tensor)->torch.Tensor:
         return einsum(x,self.w,"... d_in, d_out d_in -> ... d_out")
         
         
@@ -40,8 +40,32 @@ class Embedding(nn.Module):
         self.w = nn.Parameter(torch.empty(self.vocab_size,self.d_model,device=self.device,dtype=self.dtype))
         nn.init.trunc_normal_(self.w,mean=0,std=1,a=-3,b=3)
 
-    def forward(self,x:torch.tensor = None):
+    def forward(self,x:torch.Tensor = None):
         # x: token_ids,类型为：Int[Tensor, " ..."]，查找weight中的第 id 行，可以得到 第id 个token的embedding 向量
         return self.w[x]
             
+            
+class RMSNorm(nn.Module):
+    def __init__(self, d_model:int,eps:float=1e-5, device:torch.device=None, dtype:torch.dtype=None):
+        super().__init__()
+        self.d_model = d_model
+        self.device = device
+        self.dtype = dtype
+        self.eps = eps
+        
+        self.w = nn.Parameter(torch.ones(self.d_model,device=self.device,dtype=self.dtype))
+        
+        
+    def forward(self,x:torch.Tensor):
+        in_dtype = x.dtype
+        x = x.to(dtype=torch.float32)
+        
+        mean_suqare = x.square().mean(dim=-1,keepdim=True)
+        rms = torch.sqrt(mean_suqare+self.eps)
+        
+        res =  (x/rms)*self.w
+        return res.to(dtype=in_dtype)
+        
+        
+        
         
